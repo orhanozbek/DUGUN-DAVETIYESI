@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Burcu & Orhan - Düğün Davetiyesi</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;900&family=Philosopher:wght@400;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Philosopher', sans-serif;
+            background: #000000;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated gradient background */
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(255, 107, 107, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(138, 43, 226, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(255, 20, 147, 0.1) 0%, transparent 50%);
+            animation: gradientShift 15s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { 
+                opacity: 0.6;
+                filter: hue-rotate(0deg);
+            }
+            50% { 
+                opacity: 1;
+                filter: hue-rotate(20deg);
+            }
+        }
+
+        /* Floating particles */
+        .particles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .particle-1 {
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 107, 107, 0.4);
+            box-shadow: 0 0 20px rgba(255, 107, 107, 0.6);
+            animation: float1 12s ease-in-out infinite;
+        }
+
+        .particle-2 {
+            width: 3px;
+            height: 3px;
+            background: rgba(255, 20, 147, 0.5);
+            box-shadow: 0 0 15px rgba(255, 20, 147, 0.7);
+            animation: float2 15s ease-in-out infinite;
+        }
+
+        .particle-3 {
+            width: 5px;
+            height: 5px;
+            background: rgba(138, 43, 226, 0.3);
+            box-shadow: 0 0 25px rgba(138, 43, 226, 0.5);
+            animation: float3 18s ease-in-out infinite;
+        }
+
+        @keyframes float1 {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 0.5; }
+            100% { transform: translate(100px, -120vh) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes float2 {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 0.6; }
+            100% { transform: translate(-80px, -120vh) rotate(-360deg); opacity: 0; }
+        }
+
+        @keyframes float3 {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0; }
+            10% { opacity: 1; }
+            50% { transform: translate(50px, -60vh) scale(1.5); }
+            90% { opacity: 0.4; }
+            100% { transform: translate(-30px, -120vh) scale(1); opacity: 0; }
+        }
+
+        /* Main container */
+        .container {
+            position: relative;
+            width: 100%;
+            max-width: 100%;
+            z-index: 10;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: 60px 30px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(255, 20, 147, 0.2) 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: heroGlow 8s ease-in-out infinite;
+        }
+
+        @keyframes heroGlow {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.3; }
+            50% { transform: translate(-50%, -50%) scale(1.4); opacity: 0.6; }
+        }
+
+        .ornament-frame {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border: 1px solid rgba(255, 107, 107, 0.2);
+            border-radius: 50%;
+            animation: rotate 40s linear infinite;
+        }
+
+        .ornament-frame::before,
+        .ornament-frame::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 1px solid rgba(138, 43, 226, 0.2);
+            border-radius: 50%;
+        }
+
+        .ornament-frame::before {
+            transform: rotate(60deg);
+        }
+
+        .ornament-frame::after {
+            transform: rotate(120deg);
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .pre-title {
+            font-size: 1.2em;
+            color: rgba(255, 107, 107, 0.8);
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease-out 0.3s both;
+            font-weight: 400;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .main-title {
+            font-family: 'Cinzel', serif;
+            font-size: 8em;
+            font-weight: 700;
+            background: linear-gradient(135deg, #FF6B6B 0%, #FF1493 50%, #8A2BE2 100%);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 15px;
+            line-height: 1.2;
+            margin-bottom: 30px;
+            animation: 
+                titleReveal 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both,
+                gradientMove 8s ease infinite;
+            filter: drop-shadow(0 0 60px rgba(255, 20, 147, 0.5));
+        }
+
+        @keyframes titleReveal {
+            from {
+                opacity: 0;
+                transform: scale(0.8) translateY(50px);
+                filter: blur(20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+                filter: blur(0);
+            }
+        }
+
+        @keyframes gradientMove {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .ampersand {
+            display: block;
+            font-size: 0.5em;
+            margin: 20px 0;
+            animation: ampersandPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes ampersandPulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+
+        .subtitle {
+            font-family: 'Crimson Text', serif;
+            font-size: 2.5em;
+            color: rgba(255, 107, 107, 0.9);
+            font-style: italic;
+            font-weight: 400;
+            letter-spacing: 5px;
+            margin-top: 40px;
+            animation: fadeInUp 1.2s ease-out 1.2s both;
+        }
+
+        .divider {
+            width: 150px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 20, 147, 0.6), transparent);
+            margin: 50px auto;
+            position: relative;
+            animation: dividerGrow 1s ease-out 1.5s both;
+        }
+
+        @keyframes dividerGrow {
+            from { width: 0; }
+            to { width: 150px; }
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '❖';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #FF1493;
+            font-size: 0.8em;
+        }
+
+        .divider::before { left: -25px; }
+        .divider::after { right: -25px; }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255, 107, 107, 0.5);
+            font-size: 2em;
+            animation: bounce 2s ease-in-out infinite;
+            cursor: pointer;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(15px); }
+        }
+
+        /* Info Section */
+        .info-section {
+            min-height: 100vh;
+            padding: 120px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            background: linear-gradient(180deg, transparent 0%, rgba(138, 43, 226, 0.03) 50%, transparent 100%);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 100px;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5em;
+            background: linear-gradient(135deg, #FF6B6B, #FF1493);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 600;
+            letter-spacing: 10px;
+            margin-bottom: 20px;
+        }
+
+        .section-subtitle {
+            font-family: 'Crimson Text', serif;
+            font-size: 1.5em;
+            color: rgba(255, 107, 107, 0.6);
+            font-style: italic;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 80px;
+            max-width: 1200px;
+            width: 100%;
+            margin-bottom: 100px;
+        }
+
+        .info-card {
+            background: rgba(255, 20, 147, 0.05);
+            backdrop-filter: blur(20px);
+            padding: 80px 50px;
+            border: 1px solid rgba(255, 107, 107, 0.2);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(
+                from 0deg,
+                transparent 0deg,
+                rgba(255, 20, 147, 0.3) 30deg,
+                transparent 60deg
+            );
+            animation: cardRotate 8s linear infinite;
+            opacity: 0;
+            transition: opacity 0.6s;
+        }
+
+        .info-card:hover::before {
+            opacity: 1;
+        }
+
+        @keyframes cardRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .info-card::after {
+            content: '';
+            position: absolute;
+            inset: 1px;
+            background: #000;
+            z-index: 1;
+        }
+
+        .card-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .info-card:hover {
+            transform: translateY(-20px) scale(1.05);
+            box-shadow: 
+                0 40px 80px rgba(255, 20, 147, 0.3),
+                0 0 100px rgba(138, 43, 226, 0.2);
+            border-color: rgba(255, 20, 147, 0.6);
+        }
+
+        .card-icon {
+            font-size: 4em;
+            margin-bottom: 30px;
+            filter: grayscale(1) brightness(1.5);
+            animation: iconFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        .card-label {
+            font-size: 1em;
+            color: rgba(255, 107, 107, 0.6);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+        }
+
+        .card-value {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5em;
+            background: linear-gradient(135deg, #FF6B6B, #FF1493);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        /* Venue Section */
+        .venue-section {
+            padding: 120px 40px;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .venue-icon {
+            font-size: 5em;
+            margin-bottom: 40px;
+            animation: iconPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes iconPulse {
+            0%, 100% { transform: scale(1); filter: brightness(1); }
+            50% { transform: scale(1.15); filter: brightness(1.5); }
+        }
+
+        .venue-name {
+            font-family: 'Cinzel', serif;
+            font-size: 3em;
+            background: linear-gradient(135deg, #FF6B6B, #FF1493, #8A2BE2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 600;
+            margin-bottom: 30px;
+            letter-spacing: 3px;
+        }
+
+        .venue-address {
+            font-size: 1.4em;
+            color: rgba(255, 107, 107, 0.7);
+            line-height: 2;
+            margin-bottom: 60px;
+        }
+
+        .map-btn {
+            display: inline-block;
+            padding: 25px 70px;
+            background: transparent;
+            border: 2px solid rgba(255, 20, 147, 0.5);
+            color: #FF1493;
+            text-decoration: none;
+            font-size: 1.1em;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .map-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 20, 147, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.5s, height 0.5s;
+        }
+
+        .map-btn:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        .map-btn:hover {
+            transform: translateY(-8px);
+            border-color: #FF1493;
+            box-shadow: 
+                0 20px 50px rgba(255, 20, 147, 0.4),
+                0 0 80px rgba(138, 43, 226, 0.3);
+            color: #FF6B6B;
+            letter-spacing: 6px;
+        }
+
+        .map-btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Closing Section */
+        .closing {
+            padding: 150px 40px;
+            text-align: center;
+            background: linear-gradient(180deg, transparent 0%, rgba(255, 20, 147, 0.05) 100%);
+        }
+
+        .closing-message {
+            font-family: 'Crimson Text', serif;
+            font-size: 2.2em;
+            color: rgba(255, 107, 107, 0.8);
+            line-height: 2;
+            font-style: italic;
+            margin-bottom: 60px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hearts {
+            font-size: 3em;
+            margin: 40px 0;
+            animation: heartBeat 2s ease-in-out infinite;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.15); }
+        }
+
+        .signature {
+            font-family: 'Cinzel', serif;
+            font-size: 4em;
+            background: linear-gradient(135deg, #FF6B6B, #FF1493);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 600;
+            letter-spacing: 20px;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 4em;
+                letter-spacing: 8px;
+            }
+
+            .subtitle {
+                font-size: 1.8em;
+            }
+
+            .section-title {
+                font-size: 2.5em;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+
+            .info-card {
+                padding: 60px 30px;
+            }
+
+            .venue-name {
+                font-size: 2em;
+            }
+
+            .map-btn {
+                padding: 20px 50px;
+            }
+
+            .closing-message {
+                font-size: 1.6em;
+            }
+
+            .signature {
+                font-size: 2.5em;
+                letter-spacing: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+    <div class="particles" id="particles"></div>
+    
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="ornament-frame"></div>
+            <div class="hero-content">
+                <div class="pre-title">Davetlisiniz</div>
+                <h1 class="main-title">
+                    BURCU
+                    <span class="ampersand">&</span>
+                    ORHAN
+                </h1>
+                <div class="divider"></div>
+                <p class="subtitle">evleniyoruz</p>
+            </div>
+            <div class="scroll-indicator">↓</div>
+        </section>
+
+        <!-- Info Section -->
+        <section class="info-section">
+            <div class="section-header">
+                <h2 class="section-title">DETAYLAR</h2>
+                <p class="section-subtitle">Önemli bilgiler</p>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="card-content">
+                        <div class="card-icon">📅</div>
+                        <div class="card-label">Tarih</div>
+                        <div class="card-value">12 Ekim 2025<br>Pazar</div>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="card-content">
+                        <div class="card-icon">🕐</div>
+                        <div class="card-label">Saat</div>
+                        <div class="card-value">16:30</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="venue-section">
+                <div class="venue-icon">📍</div>
+                <h3 class="venue-name">Dolphin Yunus Emre<br>Nikah Salonu</h3>
+                <p class="venue-address">
+                    Körfez, Hafız Binbaşı Cd. No:20<br>
+                    41040 İzmit / Kocaeli
+                </p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Dolphin+Yunus+Emre+Nikah+Salonu+Körfez+İzmit" 
+                   target="_blank" 
+                   class="map-btn">
+                    <span>Haritada Gör</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Closing -->
+        <section class="closing">
+            <p class="closing-message">
+                Düğün törenimizde sizleri de aramızda görmekten<br>
+                mutluluk duyarız
+            </p>
+            <div class="hearts">💕 💍 💕</div>
+        </section>
+    </div>
+
+    <script>
+        // Create floating particles
+        const particlesContainer = document.getElementById('particles');
+        const particleTypes = ['particle-1', 'particle-2', 'particle-3'];
+        
+        for (let i = 0; i < 40; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle ' + particleTypes[Math.floor(Math.random() * particleTypes.length)];
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.bottom = '-20px';
+            particle.style.animationDelay = Math.random() * 10 + 's';
+            particle.style.animationDuration = (10 + Math.random() * 8) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Smooth scroll on arrow click
+        document.querySelector('.scroll-indicator').addEventListener('click', () => {
+            document.querySelector('.info-section').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        });
+
+        // Add parallax effect on scroll
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+                hero.style.opacity = 1 - (scrolled / 800);
+            }
+        });
+    </script>
+</body>
+</html>
